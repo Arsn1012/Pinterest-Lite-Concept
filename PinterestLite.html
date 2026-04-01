@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pinterest Lite Project Concept</title>
+    <link rel="stylesheet" href="PinterestLite.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="light">
+
+    <nav class="navbar">
+        <div class="logo" onclick="refreshHome()"><i class="fab fa-pinterest"></i></div>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search for inspiration...">
+        </div>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="refreshHome()" title="Home"><i class="fas fa-home"></i></button>
+            <button class="icon-btn" onclick="showProfile()" title="Your Profile"><i class="fas fa-user-circle"></i></button>
+            <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 id="view-title" class="centered-title">Home Feed</h2>
+        
+        <div id="profile-tools" class="organize-tools" style="display:none; justify-content: center; gap: 10px; margin-bottom: 20px;">
+            <button class="btn-primary" onclick="createBoard()"><i class="fas fa-plus"></i> Create Board</button>
+            <button class="btn-secondary" id="toggle-saved-btn" onclick="showAllSaved()">Show All Saved</button>
+            <button class="btn-secondary" id="back-to-boards" onclick="showProfile()" style="display:none;"><i class="fas fa-arrow-left"></i> Back to Collections</button>
+        </div>
+
+        <div class="masonry-grid" id="pin-container"></div>
+        <div id="scroll-trigger" class="loader"><i class="fas fa-circle-notch fa-spin"></i></div>
+    </main>
+
+    <div id="image-modal" class="modal" onclick="closeOnOverlay(event)">
+        <div class="modal-wrapper" id="modal-content">
+            <button class="close-modal" onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: var(--text); border: none; background: none; z-index: 10;">&times;</button>
+            <div class="modal-body">
+                <div class="main-img-view">
+                    <img id="full-img" src="">
+                    
+                    <div class="save-controls" style="margin-top: 20px;">
+                        <label for="board-select">Save to board:</label>
+                        <div style="display:flex; justify-content: center; gap:10px; margin-top: 10px;">
+                            <select id="board-select" style="padding: 10px; border-radius: 20px; border: 1px solid var(--search-bg); background: var(--bg); color: var(--text);"></select>
+                            <button id="modal-save-btn" class="btn-primary" onclick="confirmSave()">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="action-row" style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+                        <button class="btn-secondary" onclick="downloadImage()"><i class="fas fa-download"></i> Download</button>
+                        <button class="btn-secondary" onclick="shareImage()"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+                
+                <div class="suggestions-area" id="modal-suggestions-container">
+                    <hr style="border: 0; border-top: 1px solid var(--search-bg); margin: 25px 0; width: 100%;">
+                    <h3 style="text-align: center;">More like this</h3>
+                    <div class="masonry-grid" id="modal-suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="PinterestLite.js"></script>
+</body>
+</html>

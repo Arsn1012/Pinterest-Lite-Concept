@@ -1,0 +1,162 @@
+:root {
+    --bg: #ffffff; 
+    --text: #111111; 
+    --nav-bg: #ffffff;
+    --search-bg: #efefef; 
+    --accent: #e60023;
+}
+[data-theme="dark"] {
+    --bg: #111111; 
+    --text: #ffffff; 
+    --nav-bg: #111111; 
+    --search-bg: #333333;
+}
+
+body { 
+    margin: 0; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+}
+
+.navbar { 
+    display: flex; 
+    align-items: center; 
+    padding: 10px 20px; 
+    background: var(--nav-bg); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    gap: 10px; 
+    border-bottom: 1px solid var(--search-bg); 
+}
+.logo { font-size: 24px; color: var(--accent); cursor: pointer; }
+.search-bar { 
+    flex: 1; 
+    background: var(--search-bg); 
+    padding: 10px 15px; 
+    border-radius: 25px; 
+    display: flex; 
+    align-items: center;
+}
+.search-bar input { 
+    background: transparent; 
+    border: none; 
+    width: 100%; 
+    outline: none; 
+    color: var(--text); 
+    padding-left: 10px; 
+    font-size: 16px; 
+}
+
+.masonry-grid { 
+    column-count: 5; 
+    column-gap: 16px; 
+    padding: 0 15px; 
+    max-width: 1400px; 
+    margin: 0 auto;
+}
+@media (max-width: 1200px) { .masonry-grid { column-count: 4; } }
+@media (max-width: 1000px) { .masonry-grid { column-count: 3; } }
+@media (max-width: 600px) { .masonry-grid { column-count: 2; column-gap: 10px; padding: 0 10px; } }
+
+.centered-title { text-align: center; margin: 25px 0; font-weight: 700; font-size: 1.8rem; }
+
+.pin { 
+    break-inside: avoid; 
+    margin-bottom: 16px; 
+    border-radius: 16px; 
+    overflow: hidden; 
+    position: relative; 
+    background: var(--search-bg);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: zoom-in;
+    transform: translateZ(0);
+}
+.pin:hover { transform: scale(1.04); z-index: 2; }
+.pin img { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+    opacity: 0; 
+    transition: opacity 0.8s ease;
+}
+.pin img.loaded { opacity: 1; }
+
+.pin-overlay {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.15); 
+    opacity: 0; 
+    transition: 0.3s;
+    display: flex; 
+    justify-content: flex-end; 
+    align-items: flex-start;
+    padding: 12px;
+    pointer-events: none;
+}
+.pin:hover .pin-overlay, .pin:active .pin-overlay { opacity: 1; }
+
+.btn-save-mini {
+    pointer-events: auto;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.85); 
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch;
+}
+.modal-wrapper { 
+    background: var(--bg); 
+    width: 95%; 
+    max-width: 900px; 
+    margin: 30px auto; 
+    border-radius: 32px; 
+    position: relative; 
+    padding: 20px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.main-img-view { width: 100%; text-align: center; }
+.main-img-view img { 
+    max-width: 100%; 
+    border-radius: 16px; 
+    max-height: 70vh; 
+    object-fit: contain; 
+}
+
+.btn-primary { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 24px; font-weight: bold; cursor: pointer; }
+.btn-secondary { background: var(--search-bg); color: var(--text); border: none; padding: 12px 24px; border-radius: 24px; font-weight: bold; cursor: pointer; }
+
+.loader { text-align: center; padding: 30px; font-size: 30px; color: var(--accent); }
+.icon-btn { background: none; border: none; font-size: 20px; color: var(--text); cursor: pointer; padding: 12px; border-radius: 50%; }
+.icon-btn:hover { background: var(--search-bg); }
